@@ -1152,8 +1152,8 @@
                             </div>
                             <div class="md:w-10/12">
                                 <h3 class="text-lg font-semibold mb-2">
-                                    <a href="#" class="hover:text-primary transition-colors">
-                                        The Multivariate Feedback Particle Filter for Multiplicative Observation Noise and Its Application to Attitude Estimation
+                                    <a href="#" class="hover:text-primary transition-colors" data-position="first-journal">
+                                        The Multivariate Feedback Particle Filter for State-dependent Multiplicative Noises and Its Application to Attitude and Pose Estimations
                                     </a>
                                 </h3>
                                 <p class="text-gray-600 mb-2">
@@ -1161,7 +1161,7 @@
                                 </p>
                                 <p class="text-gray-500 text-sm mb-3">
                                     <i class="fa fa-file-text-o mr-1"></i>
-                                    <span class="font-medium">preprint</span>
+                                    <span class="font-medium">submitted to IEEE Transactions on Aerospace and Electronic Systems</span>
                                 </p>
                             </div>
                         </div>
@@ -2048,6 +2048,11 @@ URL: http://www.iciam2015.cn/ </span>
                 featuredJournals.forEach(item => {
                     publicationList.insertBefore(item, firstJournal);
                 });
+
+                // Move the selected journal paper to the first position.
+                const firstJournalMarker = publicationList.querySelector('[data-position="first-journal"]');
+                const selectedFirstJournal = firstJournalMarker.closest('.publication-item');
+                publicationList.insertBefore(selectedFirstJournal, publicationList.querySelector('[data-type="journal"]'));
 
                 // Move the newly submitted conference paper to the beginning.
                 const firstConference = publicationList.querySelector('[data-type="conference"]');
