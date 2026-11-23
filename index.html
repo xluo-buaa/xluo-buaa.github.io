@@ -1108,7 +1108,7 @@
                             </div>
                             <div class="md:w-10/12">
                                 <h3 class="text-lg font-semibold mb-2">
-                                    <a href="#" class="hover:text-primary transition-colors" data-position="last-journal">
+                                    <a href="#" class="hover:text-primary transition-colors" data-position="first-journal">
                                         Region-Adaptive Probabilistic Forecast Combination for Risk-Sensitive Operational Decisions
                                     </a>
                                 </h3>
@@ -1117,7 +1117,7 @@
                                 </p>
                                 <p class="text-gray-500 text-sm mb-3">
                                     <i class="fa fa-file-text-o mr-1"></i>
-                                    <span class="font-medium">preprint</span>
+                                    <span class="font-medium">submitted to OMEGA</span>
                                 </p>
                             </div>
                         </div>
@@ -1152,7 +1152,7 @@
                             </div>
                             <div class="md:w-10/12">
                                 <h3 class="text-lg font-semibold mb-2">
-                                    <a href="#" class="hover:text-primary transition-colors" data-position="first-journal">
+                                    <a href="#" class="hover:text-primary transition-colors" data-position="second-journal">
                                         The Multivariate Feedback Particle Filter for State-dependent Multiplicative Noises and Its Application to Attitude and Pose Estimations
                                     </a>
                                 </h3>
@@ -2054,14 +2054,15 @@ URL: http://www.iciam2015.cn/ </span>
                 const selectedFirstJournal = firstJournalMarker.closest('.publication-item');
                 publicationList.insertBefore(selectedFirstJournal, publicationList.querySelector('[data-type="journal"]'));
                 featuredJournals.forEach(item => {
-                    item.dataset.index = String(Number(item.dataset.index) + 1);
+                    item.dataset.index = String(Number(item.dataset.index) + 2);
                 });
                 selectedFirstJournal.dataset.index = '1';
 
-                // Keep the regional forecast paper as the final journal entry.
-                const lastJournalMarker = publicationList.querySelector('[data-position="last-journal"]');
-                const selectedLastJournal = lastJournalMarker.closest('.publication-item');
-                publicationList.insertBefore(selectedLastJournal, publicationList.querySelector('[data-type="conference"]'));
+                // Keep the previously promoted journal paper in the second position.
+                const secondJournalMarker = publicationList.querySelector('[data-position="second-journal"]');
+                const selectedSecondJournal = secondJournalMarker.closest('.publication-item');
+                publicationList.insertBefore(selectedSecondJournal, selectedFirstJournal.nextSibling);
+                selectedSecondJournal.dataset.index = '2';
 
                 // Move the newly submitted conference paper to the beginning.
                 const firstConference = publicationList.querySelector('[data-type="conference"]');
